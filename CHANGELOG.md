@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.8.1 (2026-11-06)
+
+### Bug Fixes
+
+- Decode percent-encoded Redis password in OAuth storage URL
+  (`968d3e2`)
+
+
 ## v1.8.0 (2026-11-06)
 
 ### Bug Fixes
