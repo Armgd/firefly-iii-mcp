@@ -2,6 +2,57 @@
 
 <!-- version list -->
 
+## v1.8.0 (2026-11-06)
+
+### Bug Fixes
+
+- Keep README.md in the Docker build context
+  (`a5d446c`)
+
+- **auth**: Require an MCP client redirect allowlist in remote OAuth mode
+  (`cc3bca4`)
+
+### Build System
+
+- **deps**: Upgrade all dependencies
+  (`32ae02c`)
+
+- **docker**: Modernize image, drop compose, fold docs into README
+  (`367a34a`)
+
+### Chores
+
+- Ignore .DS_Store
+  (`bfd6251`)
+
+### Code Style
+
+- Apply ruff format to tool modules
+  (`c03362e`)
+
+### Continuous Integration
+
+- Build to the private registry and redeploy over SSH
+  (`244a4b7`)
+
+- Pin Forgejo workflow actions to commit SHAs
+  (`12dd5e2`)
+
+- Run lint, release and image build on Forgejo
+  (`af07513`)
+
+- Run semantic-release on the Forgejo runner
+  (`752bdeb`)
+
+### Features
+
+- Align tools with Firefly III 6.7.8 and harden the MCP endpoint
+  (`33d375a`)
+
+- **auth**: Add OAuth sign-in via Firefly III with private-CA TLS support
+  (`2242fe1`)
+
+
 ## v1.7.0 (2026-05-06)
 
 ### Features
