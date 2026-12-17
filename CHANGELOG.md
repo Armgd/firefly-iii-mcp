@@ -7,7 +7,7 @@
 ### Bug Fixes
 
 - Decode percent-encoded Redis password in OAuth storage URL
-  (`968d3e2`)
+  (`652a853`)
 
 
 ## v1.8.0 (2026-11-06)
@@ -15,7 +15,7 @@
 ### Bug Fixes
 
 - Keep README.md in the Docker build context
-  (`a5d446c`)
+  (`9cb8120`)
 
 - **auth**: Require an MCP client redirect allowlist in remote OAuth mode
   (`cc3bca4`)
@@ -41,7 +41,7 @@
 ### Continuous Integration
 
 - Build to the private registry and redeploy over SSH
-  (`244a4b7`)
+  (`b6f2072`)
 
 - Pin Forgejo workflow actions to commit SHAs
   (`12dd5e2`)
@@ -50,7 +50,7 @@
   (`af07513`)
 
 - Run semantic-release on the Forgejo runner
-  (`752bdeb`)
+  (`ff82304`)
 
 ### Features
 
