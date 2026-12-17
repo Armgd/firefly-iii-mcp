@@ -5,15 +5,15 @@ description = "MCP server exposing the Firefly III personal-finance API."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastmcp>=4.1.6",
-    "httpx>=0.28",
-    "pydantic>=2.14",
+    "fastmcp>=4.2.10",
+    "httpx>=0.29",
+    "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
-    "uvicorn[standard]>=0.54.0",
+    "uvicorn[standard]>=0.58.0",
 ]
 
 [project.optional-dependencies]
-redis = ["py-key-value-aio[redis]>=0.4.6"]
+redis = ["py-key-value-aio[redis]>=0.5.0"]
 
 [build-system]
 requires = ["hatchling"]
@@ -44,7 +44,7 @@ tag_format = "v{version}"
 dev = [
     "pytest>=9.2.0",
     "python-semantic-release>=10.7.0",
-    "ruff>=0.17.3",
+    "ruff>=0.17.7",
 ]
 
 [tool.semantic_release.branches.main]
