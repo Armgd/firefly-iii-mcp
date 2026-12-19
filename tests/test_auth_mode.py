@@ -74,6 +74,7 @@ def test_misconfiguration_fails_loudly(env, message):
 
 
 def test_redis_password_in_url_is_percent_decoded():
+    pytest.importorskip("redis", reason="needs the redis extra (uv sync --extra redis)")
     from cryptography.fernet import Fernet
 
     from firefly_mcp.auth import _redis_storage
