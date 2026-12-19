@@ -59,7 +59,7 @@ def register(mcp: FastMCP) -> None:
             PreselectedAccounts | None,
             Field(description="Which set of accounts to include."),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/chart/account/overview",
@@ -81,7 +81,7 @@ def register(mcp: FastMCP) -> None:
     async def get_spending_by_category(
         start: Annotated[str, Field(description="YYYY-MM-DD inclusive start.")],
         end: Annotated[str, Field(description="YYYY-MM-DD inclusive end.")],
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/category",
@@ -98,7 +98,7 @@ def register(mcp: FastMCP) -> None:
     async def get_spending_by_budget(
         start: Annotated[str, Field(description="YYYY-MM-DD inclusive start.")],
         end: Annotated[str, Field(description="YYYY-MM-DD inclusive end.")],
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/budget",
@@ -133,7 +133,7 @@ def register(mcp: FastMCP) -> None:
                 ),
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/chart/balance/balance",
@@ -156,7 +156,7 @@ def register(mcp: FastMCP) -> None:
     async def get_budget_overview_chart(
         start: Annotated[str, Field(description="YYYY-MM-DD inclusive start.")],
         end: Annotated[str, Field(description="YYYY-MM-DD inclusive end.")],
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/chart/budget/overview",
@@ -173,7 +173,7 @@ def register(mcp: FastMCP) -> None:
     async def get_budget_limits_overview_chart(
         start: Annotated[str, Field(description="YYYY-MM-DD inclusive start.")],
         end: Annotated[str, Field(description="YYYY-MM-DD inclusive end.")],
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/chart/budget/overview-with-limits",
@@ -190,7 +190,7 @@ def register(mcp: FastMCP) -> None:
     async def get_category_overview_chart(
         start: Annotated[str, Field(description="YYYY-MM-DD inclusive start.")],
         end: Annotated[str, Field(description="YYYY-MM-DD inclusive end.")],
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/chart/category/overview",
@@ -213,7 +213,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/asset",
@@ -240,7 +240,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/bill",
@@ -271,7 +271,7 @@ def register(mcp: FastMCP) -> None:
                 ),
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/expense",
@@ -294,7 +294,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/no-bill",
@@ -317,7 +317,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/no-budget",
@@ -340,7 +340,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/no-category",
@@ -360,7 +360,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/no-tag",
@@ -386,7 +386,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/tag",
@@ -413,7 +413,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/expense/total",
@@ -436,7 +436,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/income/asset",
@@ -465,7 +465,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/income/category",
@@ -490,7 +490,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/income/no-category",
@@ -510,7 +510,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/income/no-tag",
@@ -536,7 +536,7 @@ def register(mcp: FastMCP) -> None:
                 ),
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/income/revenue",
@@ -562,7 +562,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/income/tag",
@@ -589,7 +589,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/income/total",
@@ -615,7 +615,7 @@ def register(mcp: FastMCP) -> None:
                 ),
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/transfer/asset",
@@ -641,7 +641,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/transfer/category",
@@ -666,7 +666,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/transfer/no-category",
@@ -686,7 +686,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/transfer/no-tag",
@@ -712,7 +712,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/transfer/tag",
@@ -739,7 +739,7 @@ def register(mcp: FastMCP) -> None:
                 description="Limit to these asset/liability account IDs.",
             ),
         ] = None,
-    ) -> dict:
+    ) -> list | dict:
         return await request(
             "GET",
             "/v1/insight/transfer/total",

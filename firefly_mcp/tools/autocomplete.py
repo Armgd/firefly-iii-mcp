@@ -46,7 +46,7 @@ def register(mcp: FastMCP) -> None:
                 )
             ),
         ] = None,
-    ) -> dict[str, Any]:
+    ) -> list | dict:
         params: dict[str, Any] = {"query": query, "limit": limit, "date": date}
         if types:
             params["types"] = ",".join(types)
@@ -72,7 +72,7 @@ def register(mcp: FastMCP) -> None:
                 int,
                 Field(ge=1, le=50, description="Max items returned (default 10)."),
             ] = 10,
-        ) -> dict[str, Any]:
+        ) -> list | dict:
             return await request(
                 "GET",
                 path,
