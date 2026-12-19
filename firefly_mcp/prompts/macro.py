@@ -55,8 +55,9 @@ def register(mcp: FastMCP) -> None:
             "2. If currency_code is None, fetch the primary currency via "
             "`get_about`.\n"
             "3. For dimension='net_worth': call `get_account_overview_chart` "
-            "with the resolved start/end/period (and `accounts[]` if set, else "
-            '`preselected="assets"`); sum balances per bucket.\n'
+            'with the resolved start/end/period and `preselected="assets"` '
+            "(it has no account filter: if `accounts` is set, keep only those "
+            "accounts' series); sum balances per bucket.\n"
             "4. For dimension='savings_rate': for each bucket call "
             "`get_income_total` and `get_expense_total`; "
             "savings_rate = (income - expenses) / income.\n"
@@ -535,7 +536,7 @@ def register(mcp: FastMCP) -> None:
             "1. Resolve horizon.\n"
             "2. If currency_code is None, fetch primary via `get_about`.\n"
             "3. If direction='expense': call `get_expense_by_expense_account` "
-            "(with `accounts[]` if set). Sort descending by amount, take "
+            "(with `accounts` if set). Sort descending by amount, take "
             "top_n.\n"
             "   If direction='income': call `get_income_by_revenue_account` "
             "the same way.\n"

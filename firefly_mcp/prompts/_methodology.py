@@ -15,11 +15,15 @@ TOOL-SELECTION RULES (apply in order):
 - Multi-year horizons require chart `period` >= "1M"; use "1Y" for horizons
   >= 5 years.
 - If `currency_code` is None, call `get_about` first and use the returned
-  primary currency. Pass `currency_code` to every insight call. If multiple
-  currencies still appear in a result, report them separately - never sum
-  across currencies.
-- If `accounts` is provided, pass `accounts[]` on every insight/chart call;
-  otherwise use `preselected="assets"` for cash-flow questions.
+  primary currency. Only `get_basic_summary` takes `currency_code`; insight
+  and chart results come one row or series per currency, so use the rows in
+  that currency and report other currencies separately - never sum across
+  currencies.
+- If `accounts` is provided, pass it as `accounts` to every insight/chart tool
+  that has an `accounts` argument; a tool without one covers all accounts, so
+  keep only the requested accounts' rows where the result is per account, or
+  say so in the scope line. Otherwise use `preselected="assets"` for
+  cash-flow questions.
 - Resolve `horizon` to concrete `start`/`end` BEFORE the first tool call:
     - "ytd"        -> ({current_year}-01-01, today)
     - "last_year"  -> previous calendar year (Jan 1 to Dec 31)
