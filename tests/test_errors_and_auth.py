@@ -3,7 +3,7 @@ import pytest
 from fastmcp import FastMCP
 from starlette.testclient import TestClient
 
-from firefly_mcp.auth import SharedSecretVerifier
+from firefly_mcp.auth import SharedSecretVerifier, build_auth, resolve_auth_mode
 
 pytestmark = pytest.mark.anyio
 
@@ -51,7 +51,9 @@ async def test_shared_secret_accepts_only_the_configured_token():
 
 
 def test_http_endpoint_requires_the_shared_secret():
-    server = FastMCP("t", auth=SharedSecretVerifier("s3cret-value"))
+    secret = "s3cret-value-" + "x" * 32
+    mode = resolve_auth_mode({"FIREFLY_III_ACCESS_TOKEN": "pat", "MCP_AUTH_TOKEN": secret})
+    server = FastMCP("t", auth=build_auth(mode))
 
     @server.custom_route("/health", methods=["GET"])
     async def health(_request):
@@ -62,5 +64,5 @@ def test_http_endpoint_requires_the_shared_secret():
     with TestClient(server.http_app()) as http:
         assert http.post("/mcp", json={}).status_code == 401
         assert http.get("/health").status_code == 200
-        authed = http.post("/mcp", json={}, headers={"Authorization": "Bearer s3cret-value"})
+        authed = http.post("/mcp", json={}, headers={"Authorization": f"Bearer {secret}"})
         assert authed.status_code != 401
