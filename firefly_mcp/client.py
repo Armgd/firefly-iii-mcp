@@ -11,6 +11,7 @@ import logging
 import os
 import ssl
 from functools import lru_cache
+from http.cookiejar import CookieJar, DefaultCookiePolicy
 from typing import Any
 from urllib.parse import quote
 
@@ -95,14 +96,15 @@ def current_token() -> str:
 def get_client() -> httpx.AsyncClient:
     """Return a process-wide ``httpx.AsyncClient`` bound to the Firefly III API.
 
-    The client carries no credentials: :func:`request` adds the caller's token
-    on each call. Raises ``KeyError`` if ``FIREFLY_III_URL`` is missing.
+    The client carries no credentials and keeps no cookies (it is shared by
+    every user): :func:`request` adds the caller's token on each call. Raises ``KeyError`` if ``FIREFLY_III_URL`` is missing.
     """
     base = os.environ["FIREFLY_III_URL"].rstrip("/")
     return httpx.AsyncClient(
         base_url=f"{base}/api",
         timeout=_TIMEOUT,
         verify=ssl_verify(),
+        cookies=CookieJar(policy=DefaultCookiePolicy(allowed_domains=[])),
         headers={
             "Accept": "application/vnd.api+json",
             "Content-Type": "application/json",
