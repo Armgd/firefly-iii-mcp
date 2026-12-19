@@ -264,7 +264,9 @@ def register(mcp: FastMCP) -> None:
         description=(
             "Update fields on an existing transaction. Only the fields you "
             "pass are changed. To re-categorise a transaction, pass "
-            "``category_name``."
+            "``category_name``. For a split transaction, pass the "
+            "``transaction_journal_id`` of the split to change (see "
+            "get_transaction)."
         ),
     )
     async def update_transaction(
@@ -288,6 +290,10 @@ def register(mcp: FastMCP) -> None:
             Field(description="Decimal string."),
         ] = None,
         date: Annotated[str | None, Field(description="YYYY-MM-DD.")] = None,
+        transaction_journal_id: Annotated[
+            str | None,
+            Field(description="Split to change; required when the transaction has several."),
+        ] = None,
     ) -> dict:
         body = {
             "description": description,
@@ -301,6 +307,8 @@ def register(mcp: FastMCP) -> None:
         body = {k: v for k, v in body.items() if v is not None}
         if not body:
             return {"status": "noop", "id": id}
+        if transaction_journal_id is not None:
+            body["transaction_journal_id"] = transaction_journal_id
         payload = {"transactions": [body]}
         return await request("PUT", f"/v1/transactions/{segment(id)}", json=payload)
 
