@@ -7,6 +7,7 @@ from datetime import date as date_cls
 from typing import Annotated, Any, Literal
 
 from fastmcp import FastMCP
+from fastmcp.exceptions import ToolError
 from pydantic import BaseModel, Field
 
 from ..client import request, segment
@@ -266,7 +267,7 @@ def register(mcp: FastMCP) -> None:
             "pass are changed. To re-categorise a transaction, pass "
             "``category_name``. For a split transaction, pass the "
             "``transaction_journal_id`` of the split to change (see "
-            "get_transaction)."
+            "get_transaction); the other splits are kept unchanged."
         ),
     )
     async def update_transaction(
@@ -307,10 +308,27 @@ def register(mcp: FastMCP) -> None:
         body = {k: v for k, v in body.items() if v is not None}
         if not body:
             return {"status": "noop", "id": id}
-        if transaction_journal_id is not None:
-            body["transaction_journal_id"] = transaction_journal_id
-        payload = {"transactions": [body]}
-        return await request("PUT", f"/v1/transactions/{segment(id)}", json=payload)
+        group = await request("GET", f"/v1/transactions/{segment(id)}")
+        journal_ids = [
+            str(split["transaction_journal_id"])
+            for split in group["data"]["attributes"]["transactions"]
+        ]
+        if transaction_journal_id is None and len(journal_ids) == 1:
+            transaction_journal_id = journal_ids[0]
+        if transaction_journal_id not in journal_ids:
+            raise ToolError(
+                f"Transaction {id} has splits {', '.join(journal_ids)}: "
+                "pass the transaction_journal_id of the split to change."
+            )
+        splits = [
+            {**body, "transaction_journal_id": jid}
+            if jid == transaction_journal_id
+            else {"transaction_journal_id": jid}
+            for jid in journal_ids
+        ]
+        return await request(
+            "PUT", f"/v1/transactions/{segment(id)}", json={"transactions": splits}
+        )
 
     @mcp.tool(
         name="delete_transaction",
