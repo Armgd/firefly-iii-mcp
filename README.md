@@ -33,8 +33,10 @@ Copy `.env.example` to `.env` and fill in:
 ```dotenv
 FIREFLY_III_URL=https://your-firefly-iii-instance.example.com
 FIREFLY_III_ACCESS_TOKEN=your_personal_access_token
-# FIREFLY_III_VERIFY_SSL=/certs/firefly-ca.pem   # self-signed/private CA (or `false`)
-MCP_AUTH_TOKEN=                    # openssl rand -hex 32
+# Self-signed/private CA: path to the CA file (or `false`)
+# FIREFLY_III_VERIFY_SSL=/certs/firefly-ca.pem
+# Bearer token MCP clients must send (32+ chars): openssl rand -hex 32
+MCP_AUTH_TOKEN=
 ```
 
 ### Securing the HTTP endpoint
