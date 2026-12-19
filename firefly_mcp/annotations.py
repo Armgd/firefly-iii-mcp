@@ -19,9 +19,9 @@ WRITE_VERBS: dict[str, tuple[bool, bool]] = {
     "update": (True, True),
     "delete": (True, True),
     "trigger": (True, False),
-    "enable": (False, True),
-    "disable": (False, True),
-    "set": (False, True),
+    "enable": (True, True),
+    "disable": (True, True),
+    "set": (True, True),
     "bulk": (True, True),
 }
 

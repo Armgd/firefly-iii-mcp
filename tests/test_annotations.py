@@ -22,7 +22,9 @@ async def test_every_tool_is_annotated(mcp_client):
         ("update_account", False, True, True),
         ("delete_account", False, True, True),
         ("trigger_rule", False, True, False),
-        ("enable_currency", False, False, True),
+        ("enable_currency", False, True, True),
+        ("disable_currency", False, True, True),
+        ("set_primary_currency", False, True, True),
     ],
 )
 def test_annotations_follow_tool_verb(name, read_only, destructive, idempotent):
