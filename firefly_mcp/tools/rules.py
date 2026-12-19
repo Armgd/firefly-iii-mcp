@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 RuleTriggerType = Literal["store-journal", "update-journal", "manual-activation"]
 
@@ -37,7 +37,7 @@ def register(mcp: FastMCP) -> None:
     async def get_rule(
         id: Annotated[str, Field(description="Numeric rule ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/rules/{id}")
+        return await request("GET", f"/v1/rules/{segment(id)}")
 
     @mcp.tool(
         name="create_rule",
@@ -182,7 +182,7 @@ def register(mcp: FastMCP) -> None:
             "actions": actions,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/rules/{id}", json=body)
+        return await request("PUT", f"/v1/rules/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_rule",
@@ -191,7 +191,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_rule(
         id: Annotated[str, Field(description="Numeric rule ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/rules/{id}")
+        await request("DELETE", f"/v1/rules/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -212,7 +212,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/rules/{id}/test",
+            f"/v1/rules/{segment(id)}/test",
             params={
                 "start": start,
                 "end": end,
@@ -238,7 +238,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "POST",
-            f"/v1/rules/{id}/trigger",
+            f"/v1/rules/{segment(id)}/trigger",
             params={
                 "start": start,
                 "end": end,

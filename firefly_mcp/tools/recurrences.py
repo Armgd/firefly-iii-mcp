@@ -7,7 +7,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 _REPETITIONS_EXAMPLE = (
     "List of repetition rules. Each item: "
@@ -54,7 +54,7 @@ def register(mcp: FastMCP) -> None:
     async def get_recurrence(
         id: Annotated[str, Field(description="Numeric recurrence ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/recurrences/{id}")
+        return await request("GET", f"/v1/recurrences/{segment(id)}")
 
     @mcp.tool(
         name="create_recurrence",
@@ -184,7 +184,7 @@ def register(mcp: FastMCP) -> None:
             "transactions": transactions,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/recurrences/{id}", json=body)
+        return await request("PUT", f"/v1/recurrences/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_recurrence",
@@ -196,7 +196,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_recurrence(
         id: Annotated[str, Field(description="Numeric recurrence ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/recurrences/{id}")
+        await request("DELETE", f"/v1/recurrences/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -221,7 +221,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "POST",
-            f"/v1/recurrences/{id}/trigger",
+            f"/v1/recurrences/{segment(id)}/trigger",
             params={"date": date},
         )
 
@@ -258,7 +258,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/recurrences/{id}/transactions",
+            f"/v1/recurrences/{segment(id)}/transactions",
             params={
                 "limit": limit,
                 "page": page,

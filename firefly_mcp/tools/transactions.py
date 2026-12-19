@@ -9,7 +9,7 @@ from typing import Annotated, Any, Literal
 from fastmcp import FastMCP
 from pydantic import BaseModel, Field
 
-from ..client import request
+from ..client import request, segment
 
 TransactionType = Literal["withdrawal", "deposit", "transfer"]
 TransactionTypeFilter = Literal[
@@ -130,7 +130,7 @@ def register(mcp: FastMCP) -> None:
     async def get_transaction(
         id: Annotated[str, Field(description="Numeric transaction (group) ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/transactions/{id}")
+        return await request("GET", f"/v1/transactions/{segment(id)}")
 
     @mcp.tool(
         name="create_transaction",
@@ -302,7 +302,7 @@ def register(mcp: FastMCP) -> None:
         if not body:
             return {"status": "noop", "id": id}
         payload = {"transactions": [body]}
-        return await request("PUT", f"/v1/transactions/{id}", json=payload)
+        return await request("PUT", f"/v1/transactions/{segment(id)}", json=payload)
 
     @mcp.tool(
         name="delete_transaction",
@@ -311,7 +311,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_transaction(
         id: Annotated[str, Field(description="Numeric transaction (group) ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/transactions/{id}")
+        await request("DELETE", f"/v1/transactions/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -383,7 +383,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/transactions/{id}/attachments",
+            f"/v1/transactions/{segment(id)}/attachments",
             params={"limit": limit, "page": page},
         )
 
@@ -404,6 +404,6 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/transactions/{id}/piggy-bank-events",
+            f"/v1/transactions/{segment(id)}/piggy-bank-events",
             params={"limit": limit, "page": page},
         )

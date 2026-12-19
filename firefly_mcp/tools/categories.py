@@ -7,7 +7,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -44,7 +44,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/categories/{id}",
+            f"/v1/categories/{segment(id)}",
             params={"start": start, "end": end},
         )
 
@@ -77,7 +77,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         body = {"name": name, "notes": notes, "color": color}
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/categories/{id}", json=body)
+        return await request("PUT", f"/v1/categories/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_category",
@@ -86,7 +86,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_category(
         id: Annotated[str, Field(description="Numeric category ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/categories/{id}")
+        await request("DELETE", f"/v1/categories/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -103,7 +103,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/categories/{id}/attachments",
+            f"/v1/categories/{segment(id)}/attachments",
             params={"limit": limit, "page": page},
         )
 
@@ -132,7 +132,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/categories/{id}/transactions",
+            f"/v1/categories/{segment(id)}/transactions",
             params={
                 "limit": limit,
                 "page": page,

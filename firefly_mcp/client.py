@@ -12,6 +12,7 @@ import os
 import ssl
 from functools import lru_cache
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 from fastmcp.exceptions import ToolError
@@ -48,6 +49,14 @@ class FireflyAPIError(ToolError):
         self.status_code = status_code
         self.message = message
         self.errors = errors
+
+
+def segment(value: str | int) -> str:
+    """One URL path segment: an ID or name cannot reach another endpoint."""
+    text = str(value)
+    if text in {"", ".", ".."} or "/" in text or "\\" in text:
+        raise ToolError(f"Invalid identifier: {text!r} (use the ID instead)")
+    return quote(text, safe="")
 
 
 def ssl_verify() -> bool | ssl.SSLContext:

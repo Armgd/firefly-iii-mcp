@@ -8,7 +8,7 @@ from typing import Annotated, Literal
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 AccountType = Literal[
     "all",
@@ -86,7 +86,7 @@ def register(mcp: FastMCP) -> None:
             Field(description="YYYY-MM-DD. Balance as of this date."),
         ] = None,
     ) -> dict:
-        return await request("GET", f"/v1/accounts/{id}", params={"date": date})
+        return await request("GET", f"/v1/accounts/{segment(id)}", params={"date": date})
 
     @mcp.tool(
         name="create_account",
@@ -174,7 +174,7 @@ def register(mcp: FastMCP) -> None:
             "currency_code": currency_code,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/accounts/{id}", json=body)
+        return await request("PUT", f"/v1/accounts/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_account",
@@ -186,7 +186,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_account(
         id: Annotated[str, Field(description="Numeric Firefly III account ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/accounts/{id}")
+        await request("DELETE", f"/v1/accounts/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -207,7 +207,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/accounts/{id}/attachments",
+            f"/v1/accounts/{segment(id)}/attachments",
             params={"limit": limit, "page": page},
         )
 
@@ -225,7 +225,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/accounts/{id}/piggy-banks",
+            f"/v1/accounts/{segment(id)}/piggy-banks",
             params={"limit": limit, "page": page},
         )
 
@@ -254,7 +254,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/accounts/{id}/transactions",
+            f"/v1/accounts/{segment(id)}/transactions",
             params={
                 "limit": limit,
                 "page": page,

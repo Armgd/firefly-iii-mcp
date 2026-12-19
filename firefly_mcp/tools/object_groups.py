@@ -8,7 +8,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -39,4 +39,4 @@ def register(mcp: FastMCP) -> None:
     async def get_object_group(
         id: Annotated[str, Field(description="Numeric object group ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/object-groups/{id}")
+        return await request("GET", f"/v1/object-groups/{segment(id)}")

@@ -13,7 +13,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -45,7 +45,7 @@ def register(mcp: FastMCP) -> None:
     async def get_attachment(
         id: Annotated[str, Field(description="Numeric attachment ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/attachments/{id}")
+        return await request("GET", f"/v1/attachments/{segment(id)}")
 
     @mcp.tool(
         name="delete_attachment",
@@ -54,5 +54,5 @@ def register(mcp: FastMCP) -> None:
     async def delete_attachment(
         id: Annotated[str, Field(description="Numeric attachment ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/attachments/{id}")
+        await request("DELETE", f"/v1/attachments/{segment(id)}")
         return {"status": "deleted", "id": id}

@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 AutoBudgetType = Literal["reset", "rollover", "none"]
 AutoBudgetPeriod = Literal["daily", "weekly", "monthly", "quarterly", "half_year", "yearly"]
@@ -49,7 +49,7 @@ def register(mcp: FastMCP) -> None:
     async def get_budget(
         id: Annotated[str, Field(description="Numeric budget ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/budgets/{id}")
+        return await request("GET", f"/v1/budgets/{segment(id)}")
 
     @mcp.tool(
         name="create_budget",
@@ -103,7 +103,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         body = {"name": name, "active": active, "notes": notes}
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/budgets/{id}", json=body)
+        return await request("PUT", f"/v1/budgets/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_budget",
@@ -112,7 +112,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_budget(
         id: Annotated[str, Field(description="Numeric budget ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/budgets/{id}")
+        await request("DELETE", f"/v1/budgets/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -135,7 +135,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/budgets/{id}/limits",
+            f"/v1/budgets/{segment(id)}/limits",
             params={"start": start, "end": end},
         )
 
@@ -170,7 +170,7 @@ def register(mcp: FastMCP) -> None:
             "period": period,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("POST", f"/v1/budgets/{id}/limits", json=body)
+        return await request("POST", f"/v1/budgets/{segment(id)}/limits", json=body)
 
     @mcp.tool(
         name="delete_budget_limit",
@@ -180,7 +180,7 @@ def register(mcp: FastMCP) -> None:
         budget_id: Annotated[str, Field(description="Numeric budget ID.")],
         limit_id: Annotated[str, Field(description="Numeric limit ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/budgets/{budget_id}/limits/{limit_id}")
+        await request("DELETE", f"/v1/budgets/{segment(budget_id)}/limits/{segment(limit_id)}")
         return {"status": "deleted", "budget_id": budget_id, "limit_id": limit_id}
 
     @mcp.tool(
@@ -197,7 +197,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/budgets/{id}/attachments",
+            f"/v1/budgets/{segment(id)}/attachments",
             params={"limit": limit, "page": page},
         )
 
@@ -226,7 +226,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/budgets/{id}/transactions",
+            f"/v1/budgets/{segment(id)}/transactions",
             params={
                 "limit": limit,
                 "page": page,
@@ -313,6 +313,6 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/budgets/{id}/limits/{limit_id}/transactions",
+            f"/v1/budgets/{segment(id)}/limits/{segment(limit_id)}/transactions",
             params={"limit": limit, "page": page, "type": type},
         )

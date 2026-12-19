@@ -7,7 +7,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -35,7 +35,7 @@ def register(mcp: FastMCP) -> None:
     async def get_rule_group(
         id: Annotated[str, Field(description="Numeric rule group ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/rule-groups/{id}")
+        return await request("GET", f"/v1/rule-groups/{segment(id)}")
 
     @mcp.tool(
         name="create_rule_group",
@@ -80,7 +80,7 @@ def register(mcp: FastMCP) -> None:
             "active": active,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/rule-groups/{id}", json=body)
+        return await request("PUT", f"/v1/rule-groups/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_rule_group",
@@ -89,7 +89,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_rule_group(
         id: Annotated[str, Field(description="Numeric rule group ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/rule-groups/{id}")
+        await request("DELETE", f"/v1/rule-groups/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -106,7 +106,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/rule-groups/{id}/rules",
+            f"/v1/rule-groups/{segment(id)}/rules",
             params={"limit": limit, "page": page},
         )
 
@@ -138,7 +138,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/rule-groups/{id}/test",
+            f"/v1/rule-groups/{segment(id)}/test",
             params={
                 "start": start,
                 "end": end,
@@ -168,7 +168,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "POST",
-            f"/v1/rule-groups/{id}/trigger",
+            f"/v1/rule-groups/{segment(id)}/trigger",
             params={
                 "start": start,
                 "end": end,

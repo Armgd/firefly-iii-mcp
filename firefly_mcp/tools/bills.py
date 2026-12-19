@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 RepeatFreq = Literal["weekly", "monthly", "quarterly", "half-year", "yearly"]
 
@@ -48,7 +48,7 @@ def register(mcp: FastMCP) -> None:
     async def get_bill(
         id: Annotated[str, Field(description="Numeric bill ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/bills/{id}")
+        return await request("GET", f"/v1/bills/{segment(id)}")
 
     @mcp.tool(
         name="create_bill",
@@ -121,7 +121,7 @@ def register(mcp: FastMCP) -> None:
             "notes": notes,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/bills/{id}", json=body)
+        return await request("PUT", f"/v1/bills/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_bill",
@@ -130,7 +130,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_bill(
         id: Annotated[str, Field(description="Numeric bill ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/bills/{id}")
+        await request("DELETE", f"/v1/bills/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -147,7 +147,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/bills/{id}/attachments",
+            f"/v1/bills/{segment(id)}/attachments",
             params={"limit": limit, "page": page},
         )
 
@@ -161,7 +161,7 @@ def register(mcp: FastMCP) -> None:
     async def list_bill_rules(
         id: Annotated[str, Field(description="Numeric bill ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/bills/{id}/rules")
+        return await request("GET", f"/v1/bills/{segment(id)}/rules")
 
     @mcp.tool(
         name="list_bill_transactions",
@@ -188,7 +188,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/bills/{id}/transactions",
+            f"/v1/bills/{segment(id)}/transactions",
             params={
                 "limit": limit,
                 "page": page,

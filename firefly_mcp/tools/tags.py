@@ -7,7 +7,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -38,7 +38,7 @@ def register(mcp: FastMCP) -> None:
             Field(description="Tag ID or tag name (e.g. 'groceries')."),
         ],
     ) -> dict:
-        return await request("GET", f"/v1/tags/{tag}")
+        return await request("GET", f"/v1/tags/{segment(tag)}")
 
     @mcp.tool(
         name="create_tag",
@@ -121,7 +121,7 @@ def register(mcp: FastMCP) -> None:
             "zoom_level": zoom_level,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/tags/{tag}", json=body)
+        return await request("PUT", f"/v1/tags/{segment(tag)}", json=body)
 
     @mcp.tool(
         name="delete_tag",
@@ -133,7 +133,7 @@ def register(mcp: FastMCP) -> None:
             Field(description="Tag ID or tag name to delete."),
         ],
     ) -> dict:
-        await request("DELETE", f"/v1/tags/{tag}")
+        await request("DELETE", f"/v1/tags/{segment(tag)}")
         return {"status": "deleted", "id": tag}
 
     @mcp.tool(
@@ -150,7 +150,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/tags/{tag}/attachments",
+            f"/v1/tags/{segment(tag)}/attachments",
             params={"limit": limit, "page": page},
         )
 
@@ -184,7 +184,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/tags/{tag}/transactions",
+            f"/v1/tags/{segment(tag)}/transactions",
             params={
                 "limit": limit,
                 "page": page,

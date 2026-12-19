@@ -7,7 +7,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -38,7 +38,7 @@ def register(mcp: FastMCP) -> None:
     async def get_piggy_bank(
         id: Annotated[str, Field(description="Numeric piggy bank ID.")],
     ) -> dict:
-        return await request("GET", f"/v1/piggy-banks/{id}")
+        return await request("GET", f"/v1/piggy-banks/{segment(id)}")
 
     @mcp.tool(
         name="create_piggy_bank",
@@ -137,7 +137,7 @@ def register(mcp: FastMCP) -> None:
             "notes": notes,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/piggy-banks/{id}", json=body)
+        return await request("PUT", f"/v1/piggy-banks/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_piggy_bank",
@@ -146,7 +146,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_piggy_bank(
         id: Annotated[str, Field(description="Numeric piggy bank ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/piggy-banks/{id}")
+        await request("DELETE", f"/v1/piggy-banks/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -163,7 +163,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/piggy-banks/{id}/attachments",
+            f"/v1/piggy-banks/{segment(id)}/attachments",
             params={"limit": limit, "page": page},
         )
 
@@ -181,7 +181,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/piggy-banks/{id}/accounts",
+            f"/v1/piggy-banks/{segment(id)}/accounts",
             params={"limit": limit, "page": page},
         )
 
@@ -202,6 +202,6 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/piggy-banks/{id}/events",
+            f"/v1/piggy-banks/{segment(id)}/events",
             params={"limit": limit, "page": page},
         )

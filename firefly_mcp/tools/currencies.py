@@ -7,7 +7,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -81,7 +81,7 @@ def register(mcp: FastMCP) -> None:
     async def get_currency(
         code: Annotated[str, Field(description="3-char currency code, e.g. EUR.")],
     ) -> dict:
-        return await request("GET", f"/v1/currencies/{code}")
+        return await request("GET", f"/v1/currencies/{segment(code)}")
 
     @mcp.tool(
         name="update_currency",
@@ -118,7 +118,7 @@ def register(mcp: FastMCP) -> None:
             "primary": primary,
         }
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/currencies/{code}", json=body)
+        return await request("PUT", f"/v1/currencies/{segment(code)}", json=body)
 
     @mcp.tool(
         name="delete_currency",
@@ -127,7 +127,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_currency(
         code: Annotated[str, Field(description="Currency code to delete.")],
     ) -> dict:
-        await request("DELETE", f"/v1/currencies/{code}")
+        await request("DELETE", f"/v1/currencies/{segment(code)}")
         return {"status": "deleted", "code": code}
 
     @mcp.tool(
@@ -137,7 +137,7 @@ def register(mcp: FastMCP) -> None:
     async def enable_currency(
         code: Annotated[str, Field(description="Currency code to enable.")],
     ) -> dict:
-        return await request("POST", f"/v1/currencies/{code}/enable")
+        return await request("POST", f"/v1/currencies/{segment(code)}/enable")
 
     @mcp.tool(
         name="disable_currency",
@@ -149,7 +149,7 @@ def register(mcp: FastMCP) -> None:
     async def disable_currency(
         code: Annotated[str, Field(description="Currency code to disable.")],
     ) -> dict:
-        return await request("POST", f"/v1/currencies/{code}/disable")
+        return await request("POST", f"/v1/currencies/{segment(code)}/disable")
 
     @mcp.tool(
         name="set_primary_currency",
@@ -161,7 +161,7 @@ def register(mcp: FastMCP) -> None:
     async def set_primary_currency(
         code: Annotated[str, Field(description="Currency code to make primary.")],
     ) -> dict:
-        return await request("POST", f"/v1/currencies/{code}/primary")
+        return await request("POST", f"/v1/currencies/{segment(code)}/primary")
 
     @mcp.tool(
         name="list_currency_exchange_rates",
@@ -177,7 +177,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/cer",
+            f"/v1/currencies/{segment(code)}/cer",
             params={"limit": limit, "page": page},
         )
 
@@ -203,7 +203,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/accounts",
+            f"/v1/currencies/{segment(code)}/accounts",
             params={"limit": limit, "page": page, "date": date, "type": type},
         )
 
@@ -223,7 +223,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/available-budgets",
+            f"/v1/currencies/{segment(code)}/available-budgets",
             params={"limit": limit, "page": page, "start": start, "end": end},
         )
 
@@ -243,7 +243,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/bills",
+            f"/v1/currencies/{segment(code)}/bills",
             params={"limit": limit, "page": page, "start": start, "end": end},
         )
 
@@ -263,7 +263,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/budget-limits",
+            f"/v1/currencies/{segment(code)}/budget-limits",
             params={"limit": limit, "page": page, "start": start, "end": end},
         )
 
@@ -281,7 +281,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/recurrences",
+            f"/v1/currencies/{segment(code)}/recurrences",
             params={"limit": limit, "page": page},
         )
 
@@ -299,7 +299,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/rules",
+            f"/v1/currencies/{segment(code)}/rules",
             params={"limit": limit, "page": page},
         )
 
@@ -326,7 +326,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/currencies/{code}/transactions",
+            f"/v1/currencies/{segment(code)}/transactions",
             params={
                 "limit": limit,
                 "page": page,

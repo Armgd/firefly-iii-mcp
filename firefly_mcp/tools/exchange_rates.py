@@ -7,7 +7,7 @@ from typing import Annotated
 from fastmcp import FastMCP
 from pydantic import Field
 
-from ..client import request
+from ..client import request, segment
 
 
 def register(mcp: FastMCP) -> None:
@@ -68,7 +68,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/exchange-rates/{from_}/{to}",
+            f"/v1/exchange-rates/{segment(from_)}/{segment(to)}",
             params={"limit": limit, "page": page},
         )
 
@@ -86,7 +86,7 @@ def register(mcp: FastMCP) -> None:
         ],
         to: Annotated[str, Field(description="Destination currency code.")],
     ) -> dict:
-        await request("DELETE", f"/v1/exchange-rates/{from_}/{to}")
+        await request("DELETE", f"/v1/exchange-rates/{segment(from_)}/{segment(to)}")
         return {"status": "deleted", "from": from_, "to": to}
 
     @mcp.tool(
@@ -108,7 +108,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/exchange-rates/{from_}/{to}/{date}",
+            f"/v1/exchange-rates/{segment(from_)}/{segment(to)}/{segment(date)}",
             params={"limit": limit, "page": page},
         )
 
@@ -130,7 +130,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "PUT",
-            f"/v1/exchange-rates/{from_}/{to}/{date}",
+            f"/v1/exchange-rates/{segment(from_)}/{segment(to)}/{segment(date)}",
             json={"rate": rate},
         )
 
@@ -149,7 +149,9 @@ def register(mcp: FastMCP) -> None:
         to: Annotated[str, Field(description="Destination currency code.")],
         date: Annotated[str, Field(description="YYYY-MM-DD date.")],
     ) -> dict:
-        await request("DELETE", f"/v1/exchange-rates/{from_}/{to}/{date}")
+        await request(
+            "DELETE", f"/v1/exchange-rates/{segment(from_)}/{segment(to)}/{segment(date)}"
+        )
         return {"status": "deleted", "from": from_, "to": to, "date": date}
 
     @mcp.tool(
@@ -166,7 +168,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "GET",
-            f"/v1/exchange-rates/{id}",
+            f"/v1/exchange-rates/{segment(id)}",
             params={"limit": limit, "page": page},
         )
 
@@ -192,7 +194,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         body = {"date": date, "rate": rate, "from": from_, "to": to}
         body = {k: v for k, v in body.items() if v is not None}
-        return await request("PUT", f"/v1/exchange-rates/{id}", json=body)
+        return await request("PUT", f"/v1/exchange-rates/{segment(id)}", json=body)
 
     @mcp.tool(
         name="delete_exchange_rate",
@@ -201,7 +203,7 @@ def register(mcp: FastMCP) -> None:
     async def delete_exchange_rate(
         id: Annotated[str, Field(description="Numeric exchange-rate ID.")],
     ) -> dict:
-        await request("DELETE", f"/v1/exchange-rates/{id}")
+        await request("DELETE", f"/v1/exchange-rates/{segment(id)}")
         return {"status": "deleted", "id": id}
 
     @mcp.tool(
@@ -226,7 +228,7 @@ def register(mcp: FastMCP) -> None:
     ) -> dict:
         return await request(
             "POST",
-            f"/v1/exchange-rates/by-currencies/{from_}/{to}",
+            f"/v1/exchange-rates/by-currencies/{segment(from_)}/{segment(to)}",
             json=rates,
         )
 
@@ -253,6 +255,6 @@ def register(mcp: FastMCP) -> None:
         body = {"from": from_, "rates": rates}
         return await request(
             "POST",
-            f"/v1/exchange-rates/by-date/{date}",
+            f"/v1/exchange-rates/by-date/{segment(date)}",
             json=body,
         )
