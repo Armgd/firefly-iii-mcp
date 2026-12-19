@@ -45,8 +45,13 @@ The server holds a Firefly token with full read/write access, so anyone who can
 reach its port can read and change your finances. Set `MCP_AUTH_TOKEN` (32+
 characters) and configure clients to send `Authorization: Bearer <MCP_AUTH_TOKEN>`.
 Without it the server logs a warning at startup and accepts every request; only
-do that when the port is reachable from a trusted machine alone. `/health`
-stays public. This secret is never forwarded to Firefly III.
+do that when the port is reachable from a trusted machine alone. In that case
+the server also answers 421 to requests whose `Host` is not `localhost` or a
+loopback address (protection against DNS rebinding by a web page); outside
+Docker the address it listens on is accepted too. To reach it by another name
+or address (LAN IP, Docker host address, reverse proxy), list it in
+`FASTMCP_HTTP_ALLOWED_HOSTS` (JSON list, e.g. `["192.168.1.10", "mcp.example.com"]`),
+or set a token. `/health` stays public. This secret is never forwarded to Firefly III.
 
 ### Self-signed Firefly III
 

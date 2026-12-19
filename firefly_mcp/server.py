@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import logging
 
+import fastmcp
 from dotenv import load_dotenv
 from fastmcp import FastMCP
 from starlette.requests import Request
@@ -92,4 +93,5 @@ async def health_check(_request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "service": "Firefly III MCP", "auth_mode": AUTH_MODE.name})
 
 
-app = mcp.http_app()
+_protection = fastmcp.settings.http_host_origin_protection
+app = mcp.http_app(host_origin_protection=mcp.auth is None if _protection is None else _protection)
